@@ -1,0 +1,17 @@
+# 上海如静知华信息科技有限公司 https://www.zhuatech.cn/
+server:
+  address: ${MDM_BIND:127.0.0.1}
+  port: ${MDM_PORT:18972}
+  error:
+    include-message: never
+spring:
+  datasource:
+    url: ${MDM_DB_URL:jdbc:h2:file:./var/mdm;MODE=MySQL;DATABASE_TO_LOWER=TRUE}
+    username: ${MDM_DB_USER:sa}
+    password: ${MDM_DB_PASSWORD:}
+  mvc:
+    problemdetails:
+      enabled: true
+mdm:
+  bootstrap-password: ${MDM_ADMIN_PASSWORD:}
+  addons: ${MDM_ADDONS:}

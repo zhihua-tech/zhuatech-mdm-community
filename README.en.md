@@ -1,0 +1,39 @@
+# ZhuaTech Master Data Management Community
+
+[简体中文](README.md) · [English](README.en.md)
+
+Enterprise master data modeling, quality, and publication governance. Maintained by [ZhuaTech](https://www.zhuatech.cn/en.html), Shanghai Rujing Zhihua Information Technology Co., Ltd.
+
+## What it does
+
+Configure data domains and attributes, validate imports, review revisions independently, publish approved records, and inspect quality and version history. MDM means master data management.
+
+Integration APIs and change feeds require the relevant switches and permissions. Manual governance is independent. This repository is separate from the existing `zhuatech-mdm` repository.
+
+![Example application page](docs/images/11-model.png)
+
+## Run locally
+
+Use Java 21, Maven 3.9+, and Node.js 22.12+ (Node 24 recommended). In the project root:
+
+```bash
+npm --prefix frontend ci
+npm --prefix frontend run build
+mvn -f backend/pom.xml clean package
+node scripts/start-local.mjs
+```
+
+Open [the local app](http://127.0.0.1:18972/). On an empty local database, the launcher generates the initial password for `admin` in `var/local-admin.json`. Keep this file private. The frontend uses JavaScript, React, Vite, and Fusion Next; the Java backend uses Spring Boot, Spring JDBC, and Flyway. H2 is used for local evaluation, with MySQL 8.4 as the external database option. See the [API notes](docs/API.md) and [example settings](.env.example).
+
+## License and commercial support
+
+This is a **source-available** edition for individual, non-commercial learning, research, and technical exchange, not an OSI-approved open-source license. Commercial use requires prior written authorization. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+For commercial licensing, enterprise customization, integration, implementation, or private deployment:
+
+- [ZhuaTech English website](https://www.zhuatech.cn/en.html)
+- [han@zhuatech.cn](mailto:han@zhuatech.cn)
+- [jack@zhuatech.cn](mailto:jack@zhuatech.cn)
+- [WhatsApp: +86 17521234993](https://wa.me/8617521234993)
+
+Copyright © 2026 Shanghai Rujing Zhihua Information Technology Co., Ltd.

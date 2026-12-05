@@ -1,0 +1,44 @@
+# 知华主数据管理平台 · 社区源码版
+
+[简体中文](README.md) · [English](README.en.md)
+
+围绕组织、物料、客户、供应商和地点等数据域，配置模型、校验记录、发起审批，并追溯生效版本。这里的 MDM 指 Master Data Management，不是移动设备管理。
+
+由 [知华科技（上海如静知华信息科技有限公司）](https://www.zhuatech.cn/) 提供。关键功能：企业主数据模型、数据质量与发布治理。
+
+## 业务流程
+
+配置模型 → 预检导入或建立草稿 → 提交修订与独立审批 → 发布 → 查询历史或质量问题。
+
+接入 API 与变更订阅按配置和角色授权启用，基础人工治理可独立使用。此仓库与既有 `zhuatech-mdm` 独立。
+
+![客户数据域模型（示例字段）](docs/images/11-model.png)
+
+## 本地运行
+
+需要 Java 21、Maven 3.9+、Node.js 22.12+（建议 Node 24）。在项目根目录执行：
+
+```bash
+npm --prefix frontend ci
+npm --prefix frontend run build
+mvn -f backend/pom.xml clean package
+node scripts/start-local.mjs
+```
+
+访问 [本机页面](http://127.0.0.1:18972/)。首次在空本地库启动会创建 `admin`，随机初始密码见 `var/local-admin.json`；不向仓库提交凭据。修改密码后以新密码为准。前端为 React、JavaScript、Vite 与 Fusion Next，后端为 Java 21／Spring Boot／Spring JDBC，Flyway 管理迁移。本地使用 H2，MySQL 8.4 作为关系数据库选项。
+
+- [接口说明](docs/API.md) · [配置变量示例](.env.example)
+- [变更订阅 Python 示例](examples/consume_once.py)
+
+## 使用许可与联系
+
+按 [知华科技社区源码许可](LICENSE) 公开源码，仅可用于**个人非商业学习、研究与技术交流**；商用须事先取得**书面授权**。这不是 OSI 认可的开源许可证。第三方依赖按各自许可证使用，见 [NOTICE](NOTICE)。
+
+如需商业授权、深度定制、私有化部署、系统集成或软件实施，请访问 [知华科技官网](https://www.zhuatech.cn/)；也可以任选一个二维码扫码，微信号 **zhuatech** 或 **zhuatech2**。
+
+<p>
+  <img src="docs/images/zhuatech-wechat-consulting.png" width="220" alt="知华科技微信咨询二维码一" />
+  <img src="docs/images/zhuatech-wechat-consulting-2.png" width="220" alt="知华科技微信咨询二维码二" />
+</p>
+
+Copyright © 2026 上海如静知华信息科技有限公司（知华科技）

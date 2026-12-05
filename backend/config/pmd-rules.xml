@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 上海如静知华信息科技有限公司 · 选用可运行于 Java 21 的阿里规约关键检查。 -->
+<ruleset name="ZhuaTech Java quality gate" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0">
+  <description>Java 21. Target selected Alibaba-guideline concerns, not a complete P3C certification.</description>
+  <rule ref="category/java/bestpractices.xml/UnusedPrivateField"/>
+  <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod"/>
+  <rule ref="category/java/codestyle.xml/ClassNamingConventions"/>
+  <rule ref="category/java/codestyle.xml/MethodNamingConventions"/>
+  <rule ref="category/java/codestyle.xml/FieldNamingConventions"/>
+  <rule ref="category/java/codestyle.xml/ControlStatementBraces"/>
+  <rule ref="category/java/errorprone.xml/EmptyCatchBlock"/>
+  <rule ref="category/java/errorprone.xml/ReturnFromFinallyBlock"/>
+  <rule ref="category/java/errorprone.xml/UseEqualsToCompareStrings"/>
+</ruleset>
