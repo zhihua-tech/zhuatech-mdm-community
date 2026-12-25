@@ -50,8 +50,10 @@
             <option value="all">全部记录</option>
             <option value="risk">仅需关注</option></select
           ><button id="export">导出当前 CSV</button>
+          <button id="details-csv" disabled>导出来源映射核查清单 CSV</button>
         </div>
         <p id="summary" role="status"></p>
+        <p class="evidence-note">按数据域列出涉及行、来源系统、编码和名称，分别识别同码异名、同名异码及重复来源。仅按本期筛选导出，不含缺失行。关联对只要一端匹配就会列出，另一端可能不在筛选内。单次不超过 10,000 对。</p>
         <p id="empty" hidden>没有匹配的记录，请调整筛选条件。</p>
         <article>
           <table>

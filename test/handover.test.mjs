@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   compareBatches,
   selectRows,
+  evidence,
   reconcile,
   example,
   fields,
@@ -89,4 +90,33 @@ test("基线和新批次分别验证，不接收重复编号或空批次", () =>
     assert.throws(()=>compareBatches(invalid,example));
     assert.throws(()=>compareBatches(example,invalid));
   }
+});
+
+test("核查清单按选中编号导出，行列一致且输入只读", () => {
+  const prior = structuredClone(example);
+  const sampleId = example[1][fields[0]];
+  const details = evidence(example, [sampleId.toLowerCase()]);
+  assert.equal(details.items.length,1);
+  assert.equal(details.items[0].length, details.titles.length);
+  assert.ok(details.items[0].includes(sampleId));
+  assert.deepEqual(example,prior);
+  assert.deepEqual(evidence(example,[]).items,[]);
+  assert.deepEqual(evidence(example,["NO-MATCH-991"]).items,[]);
+  assert.throws(()=>evidence([{}],[]));
+});
+
+test("跨来源同域关联不截断，域外不纳入",()=>{
+  const batch=Array.from({length:42},(_,i)=>({...example[0],[fields[0]]:"FROM-SOURCE-"+i}));
+  const report=evidence([...batch,{...batch[0],[fields[0]]:"OUT",[fields[1]]:"OTHER"}],["FROM-SOURCE-0"]);
+  assert.equal(report.items.length,41);
+  assert.ok(report.items.at(-1).includes("FROM-SOURCE-41"));
+  assert.equal(evidence(batch,batch.map(r=>r[fields[0]])).items.length,861);
+  assert.equal(report.items[0][1],"重复来源记录");
+});
+
+test("密集冲突禁止静默截断，缩小范围可追溯全部关联", () => {
+  const many = Array.from({length: 145}, (_,i) => ({...example[0],[fields[0]]:"ROW-"+i}));
+  const ids=many.map(row=>row[fields[0]]);
+  assert.throws(()=>evidence(many,ids),/10,000/);
+  assert.equal(evidence(many,[ids[0]]).items.length,144);
 });
