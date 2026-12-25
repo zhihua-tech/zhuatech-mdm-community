@@ -4,6 +4,10 @@
 
 Enterprise master data modeling, quality, and publication governance. Maintained by [ZhuaTech](https://www.zhuatech.cn/en.html), Shanghai Rujing Zhihua Information Technology Co., Ltd.
 
+## Cross-system master data conflicts
+
+Open `/handover.html` and load the example to inspect the field contract. The self-contained browser utility accepts a UTF-8 JSON array (1 MiB, 500 rows), filters exceptions and exports CSV. No API, persistence or operational side effects. Use authorized, de-identified input. Test with `node --test test/handover.test.mjs`.
+
 ## What it does
 
 Configure data domains and attributes, validate imports, review revisions independently, publish approved records, and inspect quality and version history. MDM means master data management.

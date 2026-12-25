@@ -96,6 +96,7 @@ function Console({session,logout}) {
       <div className="nav-foot"><a href="https://www.zhuatech.cn/" target="_blank" rel="noreferrer">知华科技</a><br/>www.zhuatech.cn</div>
     </aside>
     <main className="workspace">
+      <div style={{marginBottom:12,fontSize:13}}><a href="/handover.html" target="_blank" rel="noopener noreferrer">主数据跨系统编码查重</a></div>
       <Breadcrumb className="breadcrumb"><Breadcrumb.Item>主数据管理</Breadcrumb.Item>{group&&<Breadcrumb.Item>{group}</Breadcrumb.Item>}<Breadcrumb.Item>{title||'不可访问'}</Breadcrumb.Item></Breadcrumb>
       {domainPage && model && <div className="filters"><span>数据域</span>
         <Pick label="当前数据域" value={model.code} options={items.map(item=>({label:active==='models'?item.title+' · '+item.code:item.title,value:item.code}))}
